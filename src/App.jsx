@@ -1,25 +1,28 @@
-import { useState } from "react";
+import { useState, createElement } from "react";
 
 function App() {
   const [count, setCount] = useState(0);
 
-  return (
-    <>
-      {/* Декларативный стиль: описываем, что должно быть показано в интерфейсе */}
-      <h1>Мой первый React проект 🚀</h1>
+  return createElement(
+    "div",
+    null,
 
-      {/* Декларативный стиль: UI автоматически зависит от состояния count */}
-      <p>Кликов: {count}</p>
+    createElement("h1", null, "Мой первый React проект 🚀"),
 
-      {/* Императивный момент: по клику явно говорим изменить состояние */}
-      <button onClick={() => setCount(count + 5)}>
-        +5
-      </button>
-      {/* Декларативный стиль: React сам отрисует актуальный год */}
-      <p>© {new Date().getFullYear()}</p>
-    </>
+    createElement("p", null, "Кликов: " + count),
+
+    createElement(
+      "button",
+      { onClick: () => setCount(count + 5) },
+      "+5"
+    ),
+
+    createElement(
+      "p",
+      null,
+      "© " + new Date().getFullYear()
+    )
   );
 }
 
 export default App;
-
